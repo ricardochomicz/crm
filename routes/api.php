@@ -220,6 +220,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
                 Route::post('/operators', StoreOperatorController::class)->middleware('throttle:20,1')->name('operators.store');
                 Route::patch('/operators/{operator}', UpdateOperatorController::class)->whereNumber('operator')->middleware('throttle:20,1')->name('operators.update');
 
+                Route::patch('/tenants/{tenant}/trial', \App\Http\Controllers\Tenant\Platform\ExtendTenantTrialController::class)
+                    ->whereUuid('tenant')->middleware('throttle:10,1')->name('tenants.trial.extend');
+
                 Route::get('/tenants', ListPlatformTenantsController::class)
                     ->name('tenants.index');
 
