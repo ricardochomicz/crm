@@ -22,6 +22,7 @@ class TenantResource extends JsonResource
                     'subscription' => $subscription === null ? null : [
                         'status' => $subscription->status->value,
                         'plan_name' => $subscription->plan?->name,
+                        'trial_ends_at' => $subscription->trial_ends_at?->toIso8601String(),
                         'allows_operational_writes' => $subscription
                             ->allowsOperationalWrites(),
                     ],
